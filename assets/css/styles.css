@@ -422,7 +422,7 @@ h3 { font-size: clamp(1.2rem, 1.1rem + .4vw, 1.45rem); }
 @media (min-width: 900px) { .saglasie { margin-right: 0; } }
 
 /* Онлайн услуги */
-.platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(16px, 2vw, 28px); }
+.platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(16px, 2vw, 28px); }
 .platform { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .platform h3 img { display: block; height: 34px; width: auto; max-width: 100%; }
 .platform > p { color: var(--ink-2); }
