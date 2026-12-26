@@ -429,3 +429,25 @@ h3 { font-size: clamp(1.2rem, 1.1rem + .4vw, 1.45rem); }
 .platform .ticks { margin-block: 0 10px; }
 .platform .btn { margin-top: auto; }
 .platforms__note { max-width: 46rem; margin-top: 28px; color: var(--ink-2); }
+
+/* Страници на услугите */
+.register__row h3 a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; transition: text-decoration-color .2s; }
+.register__row h3 a:hover { text-decoration-color: var(--gold); }
+.usluga__uvod { padding-block: clamp(28px, 4vw, 48px) clamp(40px, 6vw, 72px); }
+.trohi { margin-bottom: 28px; font-size: .92rem; color: var(--ink-2); }
+.usluga h1 { max-width: 20em; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12; text-wrap: balance; }
+.usluga__lead { max-width: 40em; margin-block: 20px 28px; font-size: 1.15rem; color: var(--ink-2); }
+.usluga__blok { padding-block: clamp(44px, 6vw, 80px); }
+.usluga h2 { margin-bottom: 24px; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.2; }
+.usluga__spisak { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px clamp(24px, 5vw, 64px); }
+.usluga__spisak > div { padding-top: 16px; border-top: 2px solid var(--gold); }
+.usluga__spisak dt { font-size: 1.12rem; font-weight: 650; }
+.usluga__spisak dd { margin: 6px 0 0; color: var(--ink-2); }
+.usluga__dve { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 44px clamp(24px, 5vw, 64px); }
+.usluga__dve .ticks { margin-top: 0; }
+.usluga__stapki { display: grid; gap: 14px; padding-left: 1.4em; list-style: decimal; color: var(--ink-2); }
+.usluga__stapki li::marker { color: var(--gold-ink); font-weight: 650; }
+.usluga__vaprosi h3 { margin-top: 26px; font-size: 1.12rem; }
+.usluga__vaprosi p { max-width: 44em; margin-top: 6px; color: var(--ink-2); }
+.usluga__svarzani { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.usluga__svarzani a { display: inline-block; padding-block: 10px; font-weight: 600; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 5px; }
