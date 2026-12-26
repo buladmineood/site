@@ -4,8 +4,8 @@
 (function () {
   'use strict';
 
-  var KONTEYNER = 'GTM-M69JT9DB';
-  var MARKER = 'G-JB579G8K6L';
+  var KONTEYNER = 'GTM-PCQCMM27';
+  var MARKER = 'G-38X1E8LZHK';
   var KLYUCH = 'buladmin-statistika';
   var SROK = 365 * 24 * 60 * 60 * 1000;
   var pusnata = false;
