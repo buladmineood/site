@@ -5,6 +5,17 @@
   const [, stranitsa, chovek, seans] = /^#(vhod|profil|izhod|lichni-danni)&(\d+\.\d+)&(\d+)$/.exec(location.hash) || [];
   if (!stranitsa || window.top === window) return;
   const IMENA = { vhod: 'Вход', profil: 'Моят профил', izhod: 'Изход', 'lichni-danni': 'Лични данни' };
+  // Без бисквитки: програмата на Google ги пише само тук, в паметта на рамката.
+  const biskvitki = {};
+  Object.defineProperty(document, 'cookie', {
+    get: () => Object.entries(biskvitki).map((x) => x.join('=')).join('; '),
+    set: (x) => { const [, ime, st] = /^([^=]*)=([^;]*)/.exec(x) || []; if (ime) biskvitki[ime.trim()] = st; },
+  });
+  // Изпраща се само отварянето на страницата. Останалото (превъртане, закъснели съобщения след отказ) се спира.
+  const spri = (adres) => /\/collect\b/.test(adres) && !/[?&]en=page_view\b/.test(adres);
+  const fetchIstinski = window.fetch.bind(window), beacon = navigator.sendBeacon.bind(navigator);
+  window.fetch = (x, o) => (spri(String(x.url || x)) ? Promise.resolve(new Response(null, { status: 204 })) : fetchIstinski(x, o));
+  navigator.sendBeacon = (x, o) => spri(String(x)) || beacon(x, o);
   window.dataLayer = [];
   function gtag() { window.dataLayer.push(arguments); }
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
