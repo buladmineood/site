@@ -22,10 +22,10 @@
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/icon-512.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/onest-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/js/main.js?v=2" defer></script>
-  <script src="assets/js/statistika.js?v=1" defer></script>
+  <script src="assets/js/statistika.js?v=2" defer></script>
 
   <script type="application/ld+json">
   {
@@ -89,6 +89,7 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Основна навигация" data-nav>
         <a href="#uslugi">Услуги</a>
+        <a href="#onlayn">Онлайн</a>
         <a href="#kak-rabotim">Как работим</a>
         <a href="#obhvat">За кого</a>
         <a href="#kontakt">Контакт</a>
@@ -220,6 +221,38 @@
       </div>
     </section>
 
+    <!-- ONLINE SERVICES -->
+    <section class="section section--tint" id="onlayn">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Онлайн услуги</p>
+          <h2>Три системи, в които работите онлайн</h2>
+        </header>
+
+        <div class="platforms">
+          <article class="paper platform">
+            <h3><img src="assets/img/usluga-portal.svg" alt="BULADMIN Portal" height="34" loading="lazy"></h3>
+            <p>За хора и фирми, които ни възлагат документи и процедури.</p>
+            <ul class="ticks"><li>Заявявате услуга онлайн</li><li>Прилагате документите си</li><li>Следите докъде е стигнал случаят</li></ul>
+            <a class="btn btn--ghost btn--small" href="https://portal.buladmin.eu/">Към портала</a>
+          </article>
+          <article class="paper platform">
+            <h3><img src="assets/img/usluga-cloud.svg" alt="BULADMIN Cloud" height="34" loading="lazy"></h3>
+            <p>CRM и ERP за фирми. Първата ви фирма е безплатна.</p>
+            <ul class="ticks"><li>Клиенти, сделки и задачи</li><li>Оферти, проформи и фактури в PDF</li><li>Няколко фирми с един профил</li></ul>
+            <a class="btn btn--ghost btn--small" href="https://cloud.buladmin.eu/">Към Cloud</a>
+          </article>
+          <article class="paper platform">
+            <h3><img src="assets/img/usluga-bulvhod.svg" alt="БулВход" height="34" loading="lazy"></h3>
+            <p>За управлението на етажната собственост. Пробвате го 30 дни без банкова карта.</p>
+            <ul class="ticks"><li>Каса, такси и двата фонда</li><li>Декларации и книга на собствениците</li><li>Общи събрания, протоколи и сигнали</li></ul>
+            <a class="btn btn--ghost btn--small" href="https://www.bulvhod.eu/">Към БулВход</a>
+          </article>
+        </div>
+        <p class="platforms__note">В портала и Cloud влизате с един профил. <a href="https://id.buladmin.eu/">Отворете профила си</a> или го създайте при първото влизане. БулВход е с отделен вход.</p>
+      </div>
+    </section>
+
     <!-- PROCESS -->
     <section class="section section--navy" id="kak-rabotim">
       <div class="wrap">
@@ -329,6 +362,8 @@
               <option>Електронни услуги</option>
               <option>Регистрации и разрешения</option>
               <option>Обслужване на фирми</option>
+              <option>Cloud</option>
+              <option>БулВход</option>
               <option>Друго</option>
             </select>
           </div>
@@ -375,6 +410,8 @@
         <h2 class="site-footer__title">Контакт</h2>
         <ul class="site-footer__list">
           <li><svg class="icon" aria-hidden="true"><use href="#i-portal"/></svg><a href="https://portal.buladmin.eu/">Портал за клиенти</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-portal"/></svg><a href="https://cloud.buladmin.eu/">Cloud за фирми</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-portal"/></svg><a href="https://www.bulvhod.eu/">БулВход за етажна собственост</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><a href="https://bookings.cloud.microsoft/book/booking@buladmin.eu/">Запазете консултация</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:call@buladmin.eu">call@buladmin.eu</a></li>
           <li>
