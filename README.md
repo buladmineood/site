@@ -17,7 +17,7 @@ python -m http.server 8000
 | Текстове, услуги, контакти, социални мрежи | `index.html` |
 | Цветове, шрифтове, оформление | `assets/css/styles.css` (променливите са в `:root`) |
 | Работно време за статуса „Работим в момента“ | `HOURS` в `assets/js/main.js` |
-| Връзки към портала и резервациите | `index.html` (търсете `portal.buladmin.eu` и `bookings.cloud.microsoft`) |
+| Връзки към портала и резервациите | `index.html` (търсете `portal.buladmin.eu` и `booking.buladmin.eu`) |
 | Имейл, към който води формата | `EMAIL` в `assets/js/main.js` |
 | Лога и икони | `assets/img/` |
 

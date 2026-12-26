@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/icon-512.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/onest-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <link rel="stylesheet" href="assets/css/styles.css?v=6">
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/js/main.js?v=2" defer></script>
   <script src="assets/js/statistika.js?v=2" defer></script>
@@ -54,6 +54,11 @@
       "https://www.instagram.com/buladmineu/",
       "https://www.threads.com/@buladmineu"
     ],
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "name": "Безплатна консултация",
+      "target": "https://booking.buladmin.eu/"
+    },
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
@@ -119,7 +124,7 @@
           <p class="hero__lead">БУЛАДМИН е агенция за административно обслужване на хора и фирми в България и в чужбина. Регистрирайте се в портала ни, изберете услугите, които искате, и следете случая си онлайн. Ние подготвяме и подаваме документите и ви представляваме пред администрацията.</p>
           <div class="hero__actions">
             <a class="btn" href="https://portal.buladmin.eu/">Регистрирайте се</a>
-            <a class="btn btn--ghost" href="https://bookings.cloud.microsoft/book/booking@buladmin.eu/">Безплатна консултация</a>
+            <a class="btn btn--ghost" href="https://booking.buladmin.eu/">Безплатна консултация</a>
           </div>
         </div>
 
@@ -247,7 +252,7 @@
           <li class="register__row">
             <h3><a href="/uslugi/ot-chuzhbina/">Българи в чужбина</a></h3>
             <div class="register__body">
-              <p>Документи от България, без да пътувате. Говорим по WhatsApp, Viber или Google Meet.</p>
+              <p>Документи от България, без да пътувате. Говорим по WhatsApp или Google Meet.</p>
               <ul class="tags"><li>Удостоверения</li><li>Имот в България</li><li>Наследство</li><li>Пълномощно</li></ul>
             </div>
             <a class="register__ask" href="https://portal.buladmin.eu/">Заявете<span class="sr-only"> услуга: Българи в чужбина</span></a>
@@ -261,7 +266,7 @@
       <div class="wrap">
         <header class="section__head">
           <p class="eyebrow">Онлайн услуги</p>
-          <h2>Три системи, в които работите онлайн</h2>
+          <h2>Системите, в които работите онлайн</h2>
         </header>
 
         <div class="platforms">
@@ -283,8 +288,14 @@
             <ul class="ticks"><li>Каса, такси и двата фонда</li><li>Декларации и книга на собствениците</li><li>Общи събрания, протоколи и сигнали</li></ul>
             <a class="btn btn--ghost btn--small" href="https://www.bulvhod.eu/">Към БулВход</a>
           </article>
+          <article class="paper platform">
+            <h3><img src="assets/img/usluga-booking.svg" alt="BULADMIN Booking" height="34" loading="lazy"></h3>
+            <p>За разговор с нас в удобен за вас час. Първата консултация е безплатна, до 30 минути.</p>
+            <ul class="ticks"><li>Избирате ден и свободен час</li><li>По телефона, WhatsApp или Google Meet</li><li>Местите или отказвате часа сами</li></ul>
+            <a class="btn btn--ghost btn--small" href="https://booking.buladmin.eu/">Запазете час</a>
+          </article>
         </div>
-        <p class="platforms__note">В портала и Cloud влизате с един профил. <a href="https://id.buladmin.eu/">Отворете профила си</a> или го създайте при първото влизане. БулВход е с отделен вход.</p>
+        <p class="platforms__note">В портала, Cloud и Booking влизате с един профил, а час може да запазите и без профил. <a href="https://id.buladmin.eu/">Отворете профила си</a> или го създайте при първото влизане. БулВход е с отделен вход.</p>
       </div>
     </section>
 
@@ -422,8 +433,8 @@
           <article class="paper action">
             <svg class="icon action__icon" aria-hidden="true"><use href="#i-calendar"/></svg>
             <h3>Безплатна консултация</h3>
-            <p>До 30 минути, по телефон в България, а за останалите държави чрез WhatsApp, Viber или Google Meet.</p>
-            <a class="btn btn--ghost" href="https://bookings.cloud.microsoft/book/booking@buladmin.eu/">Запазете час</a>
+            <p>До 30 минути. В България по телефона или в Google Meet, от чужбина по WhatsApp или в Google Meet.</p>
+            <a class="btn btn--ghost" href="https://booking.buladmin.eu/">Запазете час</a>
             <p class="action__note">Оттук се запазва и час за събота.</p>
           </article>
         </div>
@@ -447,7 +458,7 @@
           <li><svg class="icon" aria-hidden="true"><use href="#i-portal"/></svg><a href="https://portal.buladmin.eu/">Портал за клиенти</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-portal"/></svg><a href="https://cloud.buladmin.eu/">Cloud за фирми</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-portal"/></svg><a href="https://www.bulvhod.eu/">БулВход за етажна собственост</a></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><a href="https://bookings.cloud.microsoft/book/booking@buladmin.eu/">Запазете консултация</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><a href="https://booking.buladmin.eu/">Запазете консултация</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:call@buladmin.eu">call@buladmin.eu</a></li>
           <li>
             <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
