@@ -1,0 +1,105 @@
+/* Само за началната страница. Общото е в styles.css. */
+
+/* Начало и „Как работим“: документът стои на място, текстът минава пред него. */
+#story { position: relative; background: var(--bg); }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: transform; }
+.stage .plain { position: absolute; right: 12%; top: 24%; width: min(30%, 300px); }
+.flow { position: relative; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
+.flow a, .flow .card { pointer-events: auto; }
+.hero, .step { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+.hero { padding-bottom: 90px; }
+.hero h1 { max-width: 9.2em; font-size: clamp(42px, 6.1vw, 82px); }
+.hero .in { width: min(600px, 47%); }
+.hero p { max-width: 31em; margin: 26px 0 32px; font-size: 19px; color: var(--ink-2); }
+.card { width: min(430px, 42%); padding: 34px 34px 36px; background: #fff; border-radius: 18px; box-shadow: 0 40px 70px -30px #000a; }
+.card h3 { font-size: clamp(28px, 3vw, 38px); }
+.card p { margin-top: 14px; font-size: 18px; color: var(--ink-2); }
+.bar { display: flex; gap: 6px; margin-bottom: 22px; }
+.bar i { flex: 1; height: 5px; border-radius: 3px; background: #10294c22; }
+.bar i.on { background: var(--gold); }
+@media (max-width: 860px) {
+  .hero { align-items: flex-start; padding: 34px 0 0; }
+  .hero .in { width: 100%; }
+  .hero h1 { font-size: clamp(38px, 8.4vw, 58px); }
+  .hero p { margin: 16px 0 20px; font-size: 17px; }
+  .step { align-items: flex-end; padding-bottom: 28px; }
+  .card { width: 100%; padding: 24px; }
+  .card p { margin-top: 10px; font-size: 17px; }
+  .stage .plain { top: 58%; right: 35%; }
+}
+
+/* Услуги */
+#uslugi { padding-block: clamp(72px, 10vw, 140px) clamp(60px, 8vw, 110px); }
+#uslugi > h2 { max-width: 17em; }
+.svc { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 76px); align-items: center; margin-top: clamp(56px, 8vw, 120px); perspective: 1400px; }
+.svc:nth-of-type(even) .pic { order: 2; }
+.svc h3 { font-size: clamp(28px, 3.4vw, 42px); }
+.svc h3 a { text-decoration: none; }
+.svc h3 a:hover { color: var(--gold-ink); }
+.svc p { margin: 16px 0 18px; color: var(--ink-2); }
+.svc ul { margin-bottom: 12px; }
+.svc li { padding: 9px 0; border-top: 1px solid #10294c22; font-weight: 500; }
+.svc .svc__links { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; color: var(--ink); }
+@media (min-width: 641px) { .svc:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); } }
+@media (max-width: 640px) { .svc { grid-template-columns: minmax(0, 1fr); } .svc:nth-of-type(even) .pic { order: 0; } }
+.more { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin-top: clamp(64px, 9vw, 130px); perspective: 1200px; }
+.more a { grid-column: span 2; display: block; padding: 28px 26px; background: var(--tint); border-radius: 18px; text-decoration: none; transition: transform .2s ease-out; }
+.more a:nth-child(n+4) { grid-column: span 3; }
+.more a:nth-child(4) { background: var(--navy); color: #fff; }
+.more a:nth-child(5) { background: var(--gold-soft); }
+.more h3 { margin-bottom: 12px; font-size: 24px; }
+.more p { font-size: 16px; }
+@media (max-width: 860px) { .more a, .more a:nth-child(n+4) { grid-column: span 6; } }
+
+/* За кого: сградата, през чиято врата се минава */
+#door { position: relative; height: 350vh; background: #cfdcea; }
+#door .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+#door svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#door h2 { position: absolute; left: 0; right: 0; top: clamp(92px, 14vh, 150px); width: min(23em, 88%); margin-inline: auto; text-align: center; }
+.tsyalo { white-space: nowrap; }
+#obhvat { position: relative; margin-top: -100vh; padding-block: 0 clamp(72px, 10vw, 140px); }
+html:not(.js) #door { height: auto; }
+html:not(.js) #door .pin { height: 340px; }
+html:not(.js) #obhvat { margin-top: 64px; }
+@media (prefers-reduced-motion: reduce) { #door { height: 100vh; } #obhvat { margin-top: 64px; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+.two h3 { margin-bottom: 22px; font-size: clamp(34px, 5vw, 60px); }
+.two li { padding: 17px 0; border-top: 1.5px solid var(--navy); font-size: 19px; line-height: 1.45; }
+@media (max-width: 640px) { .two { grid-template-columns: minmax(0, 1fr); } }
+
+/* Системите */
+/* Над сградата: на високи екрани тя стига по-надолу от „За кого“. */
+#onlayn { position: relative; z-index: 1; padding-block: clamp(72px, 9vw, 130px); background: var(--tint); }
+#onlayn h2 { max-width: 14em; margin-bottom: 48px; }
+.sys { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 36px; align-items: center; min-height: 440px; margin-bottom: 28px; padding: clamp(26px, 4vw, 56px); border-radius: 26px; overflow: hidden; transform-origin: 50% 0; box-shadow: 0 -14px 40px -24px #10294c77; }
+.sys h3 { font-size: clamp(28px, 3.6vw, 44px); }
+.sys p { margin: 14px 0; }
+.sys ul { margin-bottom: 22px; padding-left: 20px; list-style: disc; }
+.sys li { padding: 3px 0; }
+.s1 { background: #fff; }
+.s2 { background: var(--gold-soft); }
+.s3 { background: var(--navy-2); color: #fff; }
+.idn { max-width: 44em; margin-top: 44px; }
+@media (min-width: 861px) and (min-height: 640px) { .sys { position: sticky; top: calc(88px + var(--i) * 14px); } }
+@media (max-width: 640px) { .sys { grid-template-columns: minmax(0, 1fr); } }
+
+/* Контакт */
+#kontakt { padding-block: clamp(72px, 10vw, 140px); }
+#kontakt h2 { margin-bottom: 14px; }
+.mail { display: inline-block; margin: 18px 0 48px; font-size: clamp(26px, 5vw, 58px); font-weight: 700; letter-spacing: -.02em; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 10px; }
+.cg { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: clamp(24px, 4vw, 56px); }
+.cg h3 { margin-bottom: 14px; font-size: 23px; }
+.cg p { margin-bottom: 18px; color: var(--ink-2); }
+.hours > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 10px 0; border-top: 1px solid #10294c33; }
+.hours dd { font-weight: 600; }
+.hours small { display: block; font-weight: 400; font-size: 14px; color: var(--ink-2); }
+.hours .is-today { box-shadow: inset 0 2px 0 var(--gold); }
+.cg .status { display: flex; gap: 10px; margin: 14px 0 0; font-size: 16px; }
+.cg .status[hidden] { display: none; }
+.status__dot { flex: none; width: 9px; height: 9px; margin-top: .55em; border-radius: 50%; background: #9aa3b0; }
+.status.is-open .status__dot { background: #1f8a4c; }
+.status.is-appointment .status__dot { background: var(--gold); }
+@media (max-width: 860px) { .cg { grid-template-columns: minmax(0, 1fr); } }
+/* Стъпката заема целия екран, затова връзката от менюто спира точно на нея, а не под лентата. */
+#kak-rabotim { scroll-margin-top: calc(-1 * (var(--header-h) + 16px)); }

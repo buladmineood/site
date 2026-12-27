@@ -1,8 +1,6 @@
 (function () {
   'use strict';
 
-  var EMAIL = 'call@buladmin.eu';
-
   // Работно време: ден от седмицата (0 = неделя) -> [отваря, затваря] в минути.
   var HOURS = {
     1: [480, 1080], 2: [480, 1080], 3: [480, 1080], 4: [480, 1080], 5: [480, 1080],
@@ -93,97 +91,10 @@
     });
   }
 
-  function initHeader() {
-    var header = document.querySelector('[data-header]');
-    if (!header) return;
-    function update() { header.classList.toggle('is-stuck', window.scrollY > 8); }
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-  }
-
-  function initReveal() {
-    var targets = document.querySelectorAll('.section__head, .register__row, .steps li, .paper, .contact__info');
-    if (!('IntersectionObserver' in window)) return;
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    targets.forEach(function (el) {
-      el.classList.add('reveal');
-      observer.observe(el);
-    });
-  }
-
-  // Примерният лист в началото минава през етапите на една преписка.
-  function initSheet() {
-    var steps = document.querySelectorAll('.sheet__steps li');
-    if (!steps.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var active = 2;
-    setInterval(function () {
-      if (document.hidden) return;
-      active = (active + 1) % steps.length;
-      steps.forEach(function (step, i) {
-        step.classList.toggle('is-done', i < active);
-        step.classList.toggle('is-active', i === active);
-      });
-    }, 2200);
-  }
-
-  function initForm() {
-    var form = document.querySelector('[data-form]');
-    if (!form) return;
-
-    function check(field) {
-      var error = document.getElementById(field.id + '-error');
-      var valid = field.value.trim() !== '';
-      field.setAttribute('aria-invalid', String(!valid));
-      if (error) {
-        error.hidden = valid;
-        if (valid) field.removeAttribute('aria-describedby');
-        else field.setAttribute('aria-describedby', error.id);
-      }
-      return valid;
-    }
-
-    var required = form.querySelectorAll('[required]');
-    required.forEach(function (field) {
-      field.addEventListener('input', function () {
-        if (field.getAttribute('aria-invalid') === 'true') check(field);
-      });
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var firstInvalid = null;
-      required.forEach(function (field) {
-        if (!check(field) && !firstInvalid) firstInvalid = field;
-      });
-      if (firstInvalid) {
-        firstInvalid.focus();
-        return;
-      }
-      var data = new FormData(form);
-      var lines = [String(data.get('message')).trim(), '', 'Име: ' + String(data.get('name')).trim()];
-      var phone = String(data.get('reach')).trim();
-      if (phone) lines.push('Телефон: ' + phone);
-      window.location.href = 'mailto:' + EMAIL +
-        '?subject=' + encodeURIComponent('Запитване: ' + data.get('service')) +
-        '&body=' + encodeURIComponent(lines.join('\r\n'));
-    });
-  }
-
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 
   renderStatus();
   setInterval(renderStatus, 60000);
   initNav();
-  initHeader();
-  initReveal();
-  initSheet();
-  initForm();
 })();
